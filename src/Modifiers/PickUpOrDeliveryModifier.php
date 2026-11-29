@@ -450,7 +450,7 @@ class PickUpOrDeliveryModifier extends OrderModifier
                                 }
                             }
 
-                            $unavailableTo = array_filter(explode(',', (string) $option->UnavailableDeliveryCachedList));
+                            $unavailableTo = $option->UnavailableDeliveryProducts()->columnUnique('ID');
                             if ($unavailableTo !== [] && array_intersect($itemIds, $unavailableTo)) {
                                 continue;
                             }
