@@ -1,46 +1,45 @@
 {
-    "name": "sunnysideup/ecommerce_delivery",
-    "type": "silverstripe-vendormodule",
-    "description": "add delivery costs to your silverstripe e-commerce",
-    "keywords": [
-        "Silverstripe-CMS",
-        "CMS",
-        "Silverstripe",
-        "ecommerce",
-        "e-commerce",
-        "shop",
-        "cart",
-        "delivery",
-        "shipping",
-        "courrier",
-        "sending",
-        "tracking code",
-        "pick-up"
-    ],
-    "license": "BSD-3-Clause",
-    "authors": [
-        {
-            "name": "Nicolaas Francken",
-            "email": "modules@sunnysideup.co.nz",
-            "role": "lead developer"
-        }
-    ],
-    "require": {
-        "php": "^8.3",
-        "silverstripe/framework": "^6",
-        "sunnysideup/ecommerce": "^33.0",
-        "silverstripe/recipe-cms": "^6.0",
-        "sunnysideup/dataobjectsorter": "dev-main"
-    },
-    "extra": {
-        "expose": [
-            "client/javascript",
-            "client/css"
-        ]
-    },
-    "autoload": {
-        "psr-4": {
-            "Sunnysideup\\EcommerceDelivery\\": "src/"
-        }
+  "name": "sunnysideup/ecommerce_delivery",
+  "type": "silverstripe-vendormodule",
+  "description": "add delivery costs to your silverstripe e-commerce",
+  "keywords": [
+    "Silverstripe-CMS",
+    "CMS",
+    "Silverstripe",
+    "ecommerce",
+    "e-commerce",
+    "shop",
+    "cart",
+    "delivery",
+    "shipping",
+    "courrier",
+    "sending",
+    "tracking code",
+    "pick-up"
+  ],
+  "license": "BSD-3-Clause",
+  "authors": [
+    {
+      "name": "Nicolaas Francken",
+      "email": "modules@sunnysideup.co.nz",
+      "role": "lead developer"
     }
+  ],
+  "require": {
+    "silverstripe/framework": "^6.3.10",
+    "sunnysideup/ecommerce": "dev-main",
+    "silverstripe/recipe-cms": "^6.0",
+    "sunnysideup/dataobjectsorter": "dev-main"
+  },
+  "extra": {
+    "expose": [
+      "client/javascript",
+      "client/css"
+    ]
+  },
+  "autoload": {
+    "psr-4": {
+      "Sunnysideup\\EcommerceDelivery\\": "src/"
+    }
+  }
 }

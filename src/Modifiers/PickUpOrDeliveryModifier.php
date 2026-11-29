@@ -2,6 +2,7 @@
 
 namespace Sunnysideup\EcommerceDelivery\Modifiers;
 
+use Sunnysideup\Ecommerce\Model\Order;
 use Override;
 use SilverStripe\Forms\Validation\Validator;
 use SilverStripe\Model\List\ArrayList;
@@ -200,7 +201,7 @@ class PickUpOrDeliveryModifier extends OrderModifier
     {
         if ($this->ShowInTable()) {
             $order = $this->getOrderCached();
-            if ($order && $order->getTotalItems()) {
+            if ($order instanceof Order && $order->getTotalItems()) {
                 $options = $this->LiveOptions();
                 if ($options) {
                     return $options->limit(2)->count() > 1;
@@ -387,7 +388,7 @@ class PickUpOrDeliveryModifier extends OrderModifier
         if (! self::$available_options) {
             $results = [];
             $order = $this->getOrderCached();
-            if ($order && $order->getTotalItems()) {
+            if ($order instanceof Order && $order->getTotalItems()) {
                 $options = PickUpOrDeliveryModifierOptions::get();
                 if ($options->exists()) {
                     $itemIds = $order->ProductIds();
@@ -550,7 +551,7 @@ class PickUpOrDeliveryModifier extends OrderModifier
     protected function LiveSubTotalAmount()
     {
         $order = $this->getOrderCached();
-        if ($order && $order->getTotalItems()) {
+        if ($order instanceof Order && $order->getTotalItems()) {
             return $order->SubTotal();
         }
 
@@ -563,7 +564,7 @@ class PickUpOrDeliveryModifier extends OrderModifier
     protected function LiveHasPhysicalDispatch(): bool
     {
         $order = $this->getOrderCached();
-        if ($order && $order->getTotalItems()) {
+        if ($order instanceof Order && $order->getTotalItems()) {
             return $order->HasPhysicalDispatch();
         }
 
@@ -640,7 +641,7 @@ class PickUpOrDeliveryModifier extends OrderModifier
         $fixedPriceExtra = 0;
         //do we have enough information
         $order = $this->getOrderCached();
-        if ($order && $order->getTotalItems()) {
+        if ($order instanceof Order && $order->getTotalItems()) {
             $obj = $this->liveOptionObject();
             $items = $order->Items();
             if (is_object($obj) && $obj->exists() && $items->exists()) {
@@ -898,7 +899,7 @@ class PickUpOrDeliveryModifier extends OrderModifier
         if (null === self::$_total_weight) {
             self::$_total_weight = 0;
             $order = $this->getOrderCached();
-            if ($order && $order->getTotalItems() && $this->useWeight()) {
+            if ($order instanceof Order && $order->getTotalItems() && $this->useWeight()) {
                 $fieldName = Config::inst()->get(PickUpOrDeliveryModifier::class, 'weight_field');
                 if ($fieldName) {
                     $items = $order->Items();
