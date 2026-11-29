@@ -2,19 +2,19 @@
 
 namespace Sunnysideup\EcommerceDelivery\Model;
 
+use SilverStripe\Core\Extension;
 use SilverStripe\Forms\FieldList;
 use SilverStripe\Forms\GridField\GridField;
 use SilverStripe\Forms\GridField\GridFieldConfig_RelationEditor;
-use SilverStripe\ORM\DataExtension;
 
 /**
  * Class \Sunnysideup\EcommerceDelivery\Model\PickUpOrDeliveryModifierOptionsCountry
  *
- * @property \Sunnysideup\Ecommerce\Model\Address\EcommerceCountry|\Sunnysideup\EcommerceDelivery\Model\PickUpOrDeliveryModifierOptionsCountry $owner
- * @method \SilverStripe\ORM\ManyManyList|\Sunnysideup\EcommerceDelivery\Model\PickUpOrDeliveryModifierOptions[] ExcludeFromCountries()
- * @method \SilverStripe\ORM\ManyManyList|\Sunnysideup\EcommerceDelivery\Model\PickUpOrDeliveryModifierOptions[] AvailableInCountries()
+ * @property \Sunnysideup\Ecommerce\Model\Address\EcommerceCountry|PickUpOrDeliveryModifierOptionsCountry $owner
+ * @method \SilverStripe\ORM\ManyManyList|PickUpOrDeliveryModifierOptions[] ExcludeFromCountries()
+ * @method \SilverStripe\ORM\ManyManyList|PickUpOrDeliveryModifierOptions[] AvailableInCountries()
  */
-class PickUpOrDeliveryModifierOptionsCountry extends DataExtension
+class PickUpOrDeliveryModifierOptionsCountry extends Extension
 {
     private static $belongs_many_many = [
         'AvailableInCountries' => PickUpOrDeliveryModifierOptions::class,

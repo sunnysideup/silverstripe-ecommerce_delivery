@@ -2,21 +2,21 @@
 
 namespace Sunnysideup\EcommerceDelivery\Extensions;
 
+use SilverStripe\Core\Extension;
 use SilverStripe\Forms\CheckboxSetField;
 use SilverStripe\Forms\FieldList;
-use SilverStripe\ORM\DataExtension;
 use Sunnysideup\EcommerceDelivery\Model\PickUpOrDeliveryModifierAdditional;
 use Sunnysideup\EcommerceDelivery\Model\PickUpOrDeliveryModifierOptions;
 
 /**
  * Class \Sunnysideup\EcommerceDelivery\Extensions\ProductDeliveryExtension
  *
- * @property \Sunnysideup\Ecommerce\Pages\Product|\Sunnysideup\EcommerceDelivery\Extensions\ProductDeliveryExtension $owner
- * @method \SilverStripe\ORM\ManyManyList|\Sunnysideup\EcommerceDelivery\Model\PickUpOrDeliveryModifierOptions[] UnavailableDeliveryOptions()
- * @method \SilverStripe\ORM\ManyManyList|\Sunnysideup\EcommerceDelivery\Model\PickUpOrDeliveryModifierAdditional[] AdditionalDeliveryCosts()
- * @method \SilverStripe\ORM\ManyManyList|\Sunnysideup\EcommerceDelivery\Model\PickUpOrDeliveryModifierOptions[] ExcludedFromDeliveryCosts()
+ * @property \Sunnysideup\Ecommerce\Pages\Product|ProductDeliveryExtension $owner
+ * @method \SilverStripe\ORM\ManyManyList|PickUpOrDeliveryModifierOptions[] UnavailableDeliveryOptions()
+ * @method \SilverStripe\ORM\ManyManyList|PickUpOrDeliveryModifierAdditional[] AdditionalDeliveryCosts()
+ * @method \SilverStripe\ORM\ManyManyList|PickUpOrDeliveryModifierOptions[] ExcludedFromDeliveryCosts()
  */
-class ProductDeliveryExtension extends DataExtension
+class ProductDeliveryExtension extends Extension
 {
     private static $many_many = [
         'UnavailableDeliveryOptions' => PickUpOrDeliveryModifierOptions::class,

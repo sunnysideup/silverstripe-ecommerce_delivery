@@ -2,6 +2,9 @@
 
 namespace Sunnysideup\EcommerceDelivery\Modifiers;
 
+use SilverStripe\Forms\Validation\Validator;
+use SilverStripe\Model\List\ArrayList;
+use SilverStripe\Model\List\Map;
 use SilverStripe\Control\Controller;
 use SilverStripe\Core\Config\Config;
 use SilverStripe\Core\Convert;
@@ -10,11 +13,8 @@ use SilverStripe\Forms\FieldList;
 use SilverStripe\Forms\FormAction;
 use SilverStripe\Forms\OptionsetField;
 use SilverStripe\Forms\ReadonlyField;
-use SilverStripe\Forms\Validator;
-use SilverStripe\ORM\ArrayList;
 use SilverStripe\ORM\DataList;
 use SilverStripe\ORM\DB;
-use SilverStripe\ORM\Map;
 use SilverStripe\View\Requirements;
 use Sunnysideup\Ecommerce\Config\EcommerceConfig;
 use Sunnysideup\Ecommerce\Model\Address\EcommerceCountry;
@@ -32,7 +32,7 @@ use Sunnysideup\EcommerceDelivery\Model\PickUpOrDeliveryModifierOptions;
  * @property string $DebugString
  * @property float $SubTotalAmount
  * @property int $OptionID
- * @method \Sunnysideup\EcommerceDelivery\Model\PickUpOrDeliveryModifierOptions Option()
+ * @method PickUpOrDeliveryModifierOptions Option()
  */
 class PickUpOrDeliveryModifier extends OrderModifier
 {
@@ -367,7 +367,7 @@ class PickUpOrDeliveryModifier extends OrderModifier
      * for the order.
      * Must always return something!
      *
-     * @return \SilverStripe\ORM\ArrayList
+     * @return \SilverStripe\Model\List\ArrayList
      */
     protected function LiveOptions()
     {

@@ -2,6 +2,7 @@
 
 namespace Sunnysideup\EcommerceDelivery\Model;
 
+use Sunnysideup\DataObjectSorter\DataObjectSorterController;
 use SilverStripe\CMS\Model\SiteTree;
 use SilverStripe\Core\Config\Config;
 use SilverStripe\Forms\CheckboxField;
@@ -65,11 +66,11 @@ use UndefinedOffset\SortableGridField\Forms\GridFieldSortableRows;
  * @property int $UnavailableDeliveryProductsCustomListID
  * @method \SilverStripe\CMS\Model\SiteTree ExplanationPage()
  * @method \Sunnysideup\EcommerceCustomProductLists\Model\CustomProductList UnavailableDeliveryProductsCustomList()
- * @method \SilverStripe\ORM\DataList|\Sunnysideup\EcommerceDelivery\Model\PickUpOrDeliveryModifierAdditional[] AdditionalCostForSpecificProducts()
+ * @method \SilverStripe\ORM\DataList|PickUpOrDeliveryModifierAdditional[] AdditionalCostForSpecificProducts()
  * @method \SilverStripe\ORM\ManyManyList|\Sunnysideup\Ecommerce\Model\Address\EcommerceCountry[] AvailableInCountries()
  * @method \SilverStripe\ORM\ManyManyList|\Sunnysideup\Ecommerce\Model\Address\EcommerceRegion[] AvailableInRegions()
- * @method \SilverStripe\ORM\ManyManyList|\Sunnysideup\EcommerceDelivery\Model\PickUpOrDeliveryModifierOptionsWeightBracket[] WeightBrackets()
- * @method \SilverStripe\ORM\ManyManyList|\Sunnysideup\EcommerceDelivery\Model\PickUpOrDeliveryModifierOptionsSubTotalBracket[] SubtotalBrackets()
+ * @method \SilverStripe\ORM\ManyManyList|PickUpOrDeliveryModifierOptionsWeightBracket[] WeightBrackets()
+ * @method \SilverStripe\ORM\ManyManyList|PickUpOrDeliveryModifierOptionsSubTotalBracket[] SubtotalBrackets()
  * @method \SilverStripe\ORM\ManyManyList|\Sunnysideup\Ecommerce\Pages\Product[] ExcludedProducts()
  * @method \SilverStripe\ORM\ManyManyList|\Sunnysideup\Ecommerce\Model\Address\EcommerceCountry[] ExcludeFromCountries()
  * @method \SilverStripe\ORM\ManyManyList|\Sunnysideup\Ecommerce\Pages\Product[] UnavailableDeliveryProducts()
@@ -160,8 +161,8 @@ class PickUpOrDeliveryModifierOptions extends DataObject
         'FreeShippingUpToThisOrderAmount' => 'if this option is selected and the total order is less than the amount entered above then delivery is free. This is for situations where a small order would have a large delivery cost.',
         'Sort' => 'lower numbers show first.',
         'AdditionalCostForSpecificProducts' => 'Some products may have an extra cost',
-        'MinimumTotalToBeAvailable' => 'Don\'t provide this option if the order amount is under the amount listed.',
-        'MaximumTotalToBeAvailable' => 'Don\'t provide this option if the order amount is over the amount listed. Ignored if amount is zero.',
+        'MinimumTotalToBeAvailable' => "Don't provide this option if the order amount is under the amount listed.",
+        'MaximumTotalToBeAvailable' => "Don't provide this option if the order amount is over the amount listed. Ignored if amount is zero.",
         'UnavailableDeliveryProducts' => 'Exclude products from this option altogether.',
     ];
 
@@ -358,7 +359,7 @@ class PickUpOrDeliveryModifierOptions extends DataObject
             $fields->replaceField('AvailableInRegions', $regionField);
         }
 
-        if (class_exists(\Sunnysideup\DataObjectSorter\DataObjectSorterController::class) && $this->hasExtension(\Sunnysideup\DataObjectSorter\DataObjectSorterController::class)) {
+        if (class_exists(DataObjectSorterController::class) && $this->hasExtension(DataObjectSorterController::class)) {
             $fields->addFieldToTab('Root.Sort', new LiteralField('InvitationToSort', $this->dataObjectSorterPopupLink()));
         }
 
@@ -577,7 +578,7 @@ class PickUpOrDeliveryModifierOptions extends DataObject
             }
         }
 
-        if ($field instanceof \SilverStripe\Forms\ListboxField) {
+        if ($field instanceof ListboxField) {
             return $field;
         }
 

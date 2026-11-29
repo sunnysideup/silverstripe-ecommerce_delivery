@@ -15,7 +15,7 @@ use Sunnysideup\Ecommerce\Model\Extensions\EcommerceRole;
  * @property int $MinimumWeight
  * @property int $MaximumWeight
  * @property float $FixedCost
- * @method \SilverStripe\ORM\ManyManyList|\Sunnysideup\EcommerceDelivery\Model\PickUpOrDeliveryModifierOptions[] PickUpOrDeliveryModifierOptions()
+ * @method \SilverStripe\ORM\ManyManyList|PickUpOrDeliveryModifierOptions[] PickUpOrDeliveryModifierOptions()
  */
 class PickUpOrDeliveryModifierOptionsWeightBracket extends DataObject
 {

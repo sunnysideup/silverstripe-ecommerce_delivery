@@ -2,6 +2,9 @@
 
 namespace Sunnysideup\EcommerceDelivery\Tasks;
 
+use Symfony\Component\Console\Input\InputInterface;
+use SilverStripe\PolyExecution\PolyOutput;
+use Symfony\Component\Console\Command\Command;
 use SilverStripe\Dev\BuildTask;
 use SilverStripe\ORM\DB;
 use Sunnysideup\EcommerceDelivery\Model\PickUpOrDeliveryModifierOptions;
@@ -9,15 +12,15 @@ use Sunnysideup\EcommerceDelivery\Modifiers\PickUpOrDeliveryModifier;
 
 class EcommerceTaskUpgradePickUpOrDeliveryModifier extends BuildTask
 {
-    protected $title = 'Upgrade PickUpOrDeliveryModifier';
+    protected string $title = 'Upgrade PickUpOrDeliveryModifier';
 
-    protected $description = 'Fix the option field';
+    protected static string $description = 'Fix the option field';
 
     private static $options_old_to_new = [];
 
-    private static $segment = 'EcommerceTaskUpgradePickUpOrDeliveryModifier';
+    protected static string $commandName = 'EcommerceTaskUpgradePickUpOrDeliveryModifier';
 
-    public function run($request)
+    protected function execute(InputInterface $input, PolyOutput $output): int
     {
         $exist = DB::query("SHOW COLUMNS FROM \"PickUpOrDeliveryModifier\" LIKE 'PickupOrDeliveryType'")->numRecords();
         if ($exist > 0) {
@@ -25,7 +28,7 @@ class EcommerceTaskUpgradePickUpOrDeliveryModifier extends BuildTask
             $modifiers = PickUpOrDeliveryModifier::get()->filter(['OptionID' => 0]);
             if ($modifiers->exists()) {
                 foreach ($modifiers as $modifier) {
-                    if (! (property_exists($modifier, 'OptionID') && null !== $modifier->OptionID) || ! $modifier->OptionID) {
+                    if (!property_exists($modifier, 'OptionID') || null === $modifier->OptionID || ! $modifier->OptionID) {
                         if (! array_key_exists($modifier->Code, self::$options_old_to_new)) {
                             $option = PickUpOrDeliveryModifierOptions::get()->filter(['Code' => $modifier->Code])->First();
                             if (! $option) {
@@ -43,7 +46,7 @@ class EcommerceTaskUpgradePickUpOrDeliveryModifier extends BuildTask
                 }
             }
         }
-
         DB::alteration_message('<hr />COMPLETED<hr />', 'created');
+        return Command::SUCCESS;
     }
 }

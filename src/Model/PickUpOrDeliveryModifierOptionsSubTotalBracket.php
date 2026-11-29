@@ -17,7 +17,7 @@ use Sunnysideup\Ecommerce\Model\Extensions\EcommerceRole;
  * @property float $MinimumSubTotal
  * @property float $MaximumSubTotal
  * @property float $FixedCost
- * @method \SilverStripe\ORM\ManyManyList|\Sunnysideup\EcommerceDelivery\Model\PickUpOrDeliveryModifierOptions[] PickUpOrDeliveryModifierOptions()
+ * @method \SilverStripe\ORM\ManyManyList|PickUpOrDeliveryModifierOptions[] PickUpOrDeliveryModifierOptions()
  */
 class PickUpOrDeliveryModifierOptionsSubTotalBracket extends DataObject
 {

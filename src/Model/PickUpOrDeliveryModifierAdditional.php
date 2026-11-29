@@ -21,7 +21,7 @@ use Sunnysideup\Ecommerce\Pages\Product;
  * @property int $ExplanationPageID
  * @property int $AddedWithOptionID
  * @method \SilverStripe\CMS\Model\SiteTree ExplanationPage()
- * @method \Sunnysideup\EcommerceDelivery\Model\PickUpOrDeliveryModifierOptions AddedWithOption()
+ * @method PickUpOrDeliveryModifierOptions AddedWithOption()
  * @method \SilverStripe\ORM\ManyManyList|\Sunnysideup\Ecommerce\Pages\Product[] IncludedProducts()
  */
 class PickUpOrDeliveryModifierAdditional extends DataObject
@@ -46,6 +46,7 @@ class PickUpOrDeliveryModifierAdditional extends DataObject
     private static $searchable_fields = [
         'Title' => 'PartialMatchFilter',
     ];
+
     //
     // private static $field_labels = [
     // ];
