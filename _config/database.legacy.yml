@@ -1,5 +1,5 @@
 
-SilverStripe\Dev\DbBuild:
+SilverStripe\Dev\Command\DbBuild:
   classname_value_remapping:
     CountryRegionDeliveryModifier: Sunnysideup\EcommerceDelivery\Modifiers\CountryRegionDeliveryModifier
     PickUpOrDeliveryModifier: Sunnysideup\EcommerceDelivery\Modifiers\PickUpOrDeliveryModifier
